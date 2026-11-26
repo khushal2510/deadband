@@ -224,7 +224,12 @@
       </div>
     <div class="topic" data-topic="ex">
         <h3 class="tt">Hazardous areas</h3>
-        <p class="intro">Check that an Ex marking suits an area and gas, and run the entity check every intrinsically safe loop needs.</p>
+        <p class="intro">Check that an Ex marking suits an area and gas, run the entity check, or work through a full Ex i loop calculation and print the report.</p>
+        <div class="tabs" role="tablist" aria-label="Hazardous area tools" id="exTabs">
+          <button class="tab" role="tab" data-key="area" aria-selected="true">Area and marking</button>
+          <button class="tab" role="tab" data-key="loop" aria-selected="false">Ex i loop calculator</button>
+        </div>
+        <div data-sp="area">
         <div class="two">
           <div class="block">
             <h3>Marking checker</h3>
@@ -299,6 +304,150 @@
             <p class="src">Source: IEC 60079-0.</p>
           </div>
         </div>
+        </div>
+        <div data-sp="loop" hidden id="lpBox">
+          <div class="block" style="margin-bottom:16px">
+            <h3>Ex i loop calculator</h3>
+            <p class="muted" style="font-size:.92rem; margin:6px 0 0">Enter the data from the certificates and the cable datasheet. The calculator runs the entity check for every device in the loop, adds the cable, applies the 1 % rule, checks level of protection, gas group and temperature class against the area, and (for 4–20 mA loops) the voltage budget. Then it builds a printable report. Defaults are a <b>generic illustrative loop</b>, not real certificates.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px">
+              <button type="button" class="btn sm" id="lpSample">Load sample loop</button>
+              <button type="button" class="btn sm ghost" id="lpClear">Clear all fields</button>
+            </div>
+          </div>
+
+          <div class="two">
+            <div class="block">
+              <h3>1 · Loop and area</h3>
+              <div class="stackg" style="margin-top:12px">
+                <div class="row">
+                  <label class="f" for="lpProj">Project<input type="text" id="lpProj"></label>
+                  <label class="f" for="lpDoc">Document no.<input type="text" id="lpDoc"></label>
+                  <label class="f" for="lpRev">Revision<input type="text" id="lpRev"></label>
+                </div>
+                <div class="row">
+                  <label class="f" for="lpTag">Loop tag<input type="text" id="lpTag"></label>
+                  <label class="f" for="lpSvc">Service<input type="text" id="lpSvc"></label>
+                  <label class="f" for="lpBy">Prepared by<input type="text" id="lpBy"></label>
+                  <label class="f" for="lpDate">Date<input type="date" id="lpDate"></label>
+                </div>
+                <label class="f" for="lpArea">Area / location<input type="text" id="lpArea"></label>
+                <h4>Hazardous area (from the area classification drawing)</h4>
+                <div class="row">
+                  <label class="f" for="lpZone">Zone<select id="lpZone"><option value="0">Zone 0</option><option value="1" selected>Zone 1</option><option value="2">Zone 2</option></select></label>
+                  <label class="f" for="lpGas">Gas
+                    <select id="lpGas"><option value="Methane|1|537">Methane (IIA, AIT 537 °C)</option><option value="Propane|1|470">Propane (IIA, AIT 470 °C)</option><option value="Ethylene|2|425" selected>Ethylene (IIB, AIT 425 °C)</option><option value="Hydrogen|3|560">Hydrogen (IIC, AIT 560 °C)</option><option value="Acetylene|3|305">Acetylene (IIC, AIT 305 °C)</option><option value="other">Other gas (enter below)</option></select></label>
+                  <label class="f" for="lpTa">Max ambient (°C)<input type="number" id="lpTa" step="any" value="45"></label>
+                  <label class="f" for="lpMargin">Margin on AIT (K)<input type="number" id="lpMargin" step="any" value="0" min="0"></label>
+                </div>
+                <div class="row" id="lpOther" hidden>
+                  <label class="f" for="lpOName">Gas name<input type="text" id="lpOName" value="Other gas"></label>
+                  <label class="f" for="lpOGrp">Gas group<select id="lpOGrp"><option value="1">IIA</option><option value="2">IIB</option><option value="3">IIC</option></select></label>
+                  <label class="f" for="lpOAit">AIT (°C)<input type="number" id="lpOAit" step="any" value="300"></label>
+                </div>
+              </div>
+              <p class="src">Source: IEC 60079-10-1 (zones), IEC 60079-20-1 (gas group, AIT). Add the margin the project specification asks for.</p>
+            </div>
+
+            <div class="block">
+              <h3>2 · Associated apparatus (safe area)</h3>
+              <div class="stackg" style="margin-top:12px">
+                <div class="row">
+                  <label class="f" for="lpAName">Barrier / isolator<input type="text" id="lpAName"></label>
+                  <label class="f" for="lpACert">Certificate no.<input type="text" id="lpACert"></label>
+                  <label class="f" for="lpALvl">Marking<select id="lpALvl"><option value="ia">[Ex ia]</option><option value="ib">[Ex ib]</option><option value="ic">[Ex ic]</option></select></label>
+                  <label class="f" for="lpALin">Source characteristic<select id="lpALin"><option value="linear">Linear (resistive)</option><option value="nonlinear">Non-linear</option></select></label>
+                </div>
+                <h4>Output parameters from the certificate</h4>
+                <div class="row">
+                  <label class="f" for="lpUo">Uo (V)<input type="number" id="lpUo" step="any"></label>
+                  <label class="f" for="lpIo">Io (mA)<input type="number" id="lpIo" step="any"></label>
+                  <label class="f" for="lpPo">Po (W)<input type="number" id="lpPo" step="any"></label>
+                </div>
+                <div class="row">
+                  <label class="f" for="lpCo">Co (µF)<input type="number" id="lpCo" step="any"></label>
+                  <label class="f" for="lpLo">Lo (mH)<input type="number" id="lpLo" step="any"></label>
+                  <label class="f" for="lpCoG">Co / Lo are for group<select id="lpCoG"><option value="1">IIA</option><option value="2">IIB</option><option value="3" selected>IIC</option></select></label>
+                  <label class="f" for="lpLR">Lo/Ro (µH/Ω), optional<input type="number" id="lpLR" step="any"></label>
+                </div>
+                <div class="row">
+                  <label class="f" for="lpUm">Um (V)<input type="number" id="lpUm" step="any"></label>
+                  <label class="f" for="lpVsafe">Highest safe-area voltage (V)<input type="number" id="lpVsafe" step="any"></label>
+                  <label class="f" for="lpMode">Type<select id="lpMode"><option value="zener">Zener barrier</option><option value="iso">Galvanic isolator</option></select></label>
+                </div>
+                <div class="row" data-m="zener">
+                  <label class="f" for="lpRend">End-to-end resistance (Ω)<input type="number" id="lpRend" step="any"></label>
+                  <label class="f" for="lpVwork">Max working voltage (V)<input type="number" id="lpVwork" step="any"></label>
+                </div>
+                <div class="row" data-m="iso" hidden>
+                  <label class="f" for="lpVfld">Min. voltage at field terminals at the loop current (V)<input type="number" id="lpVfld" step="any"></label>
+                </div>
+              </div>
+              <p class="src">Source: IEC 60079-11 and IEC 60079-25 entity concept. Take every value from the certificate, for the group of gas in the area.</p>
+            </div>
+          </div>
+
+          <div class="block" style="margin-top:16px">
+            <h3>3 · Field devices in the loop</h3>
+            <p class="muted" style="font-size:.9rem; margin:4px 0 14px">Series devices on one pair (transmitter, indicator, valve positioner and so on). Each one is compared with the barrier. Ci and Li add up. Vmin is the minimum terminal voltage the device needs, or its voltage drop.</p>
+            <div id="lpDevs" class="stackg"></div>
+            <div style="margin-top:12px"><button type="button" class="btn sm ghost" id="lpAdd">Add device</button></div>
+          </div>
+
+          <div class="two" style="margin-top:16px">
+            <div class="block">
+              <h3>4 · Cable</h3>
+              <div class="stackg" style="margin-top:12px">
+                <label class="f" for="lpSpec">Cable type<input type="text" id="lpSpec"></label>
+                <div class="row">
+                  <label class="f" for="lpCabMode">Cable parameters<select id="lpCabMode"><option value="datasheet">From cable datasheet</option><option value="default">IEC 60079-14 default values</option></select></label>
+                  <label class="f" for="lpLen">Length (m)<input type="number" id="lpLen" step="any" min="0"></label>
+                </div>
+                <div class="row">
+                  <label class="f" for="lpCc">Cc (pF/m)<input type="number" id="lpCc" step="any"></label>
+                  <label class="f" for="lpLc">Lc (µH/m)<input type="number" id="lpLc" step="any"></label>
+                  <label class="f" for="lpLRc">Lc/Rc (µH/Ω)<input type="number" id="lpLRc" step="any"></label>
+                  <label class="f" for="lpRc">Loop resistance (Ω/km)<input type="number" id="lpRc" step="any"></label>
+                </div>
+              </div>
+              <p class="src">Default when cable data is not known: 200 pF/m, 1 µH/m, 30 µH/Ω (IEC 60079-14). Loop resistance is go and return together.</p>
+            </div>
+
+            <div class="block">
+              <h3>5 · 4–20 mA loop voltage</h3>
+              <div class="stackg" style="margin-top:12px">
+                <label style="display:flex; gap:10px; align-items:center; font-size:.92rem"><input type="checkbox" id="lpBud" checked> Include the loop voltage check</label>
+                <div id="lpBudBox" class="stackg">
+                  <div class="row">
+                    <label class="f" for="lpVsmin">Supply minimum (V)<input type="number" id="lpVsmin" step="any"></label>
+                    <label class="f" for="lpVsmax">Supply maximum (V)<input type="number" id="lpVsmax" step="any"></label>
+                    <label class="f" for="lpImax">Loop current (mA)<input type="number" id="lpImax" step="any"></label>
+                  </div>
+                  <div class="row">
+                    <label class="f" for="lpRload" data-m="zener">Load resistor (Ω)<input type="number" id="lpRload" step="any"></label>
+                    <label style="display:flex; gap:10px; align-items:center; font-size:.92rem; align-self:end; padding-bottom:10px"><input type="checkbox" id="lpHart"> HART communication</label>
+                  </div>
+                </div>
+              </div>
+              <p class="src">Source: V supply ≥ Vmin + I × (R barrier + R cable + R load). HART needs at least 230 Ω loop resistance. Use the loop current the project basis requires (20 mA, or the high alarm current).</p>
+            </div>
+          </div>
+
+          <div class="block" style="margin-top:16px">
+            <h3>6 · Result</h3>
+            <div id="lpVerdict" class="out" aria-live="polite" style="margin:12px 0"></div>
+            <div class="tablewrap"><table id="lpTable"><thead><tr><th>Check</th><th>Rule</th><th>Values</th><th>Margin</th><th>Result</th></tr></thead><tbody id="lpRows"></tbody></table></div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px">
+              <button type="button" class="btn" id="lpGen">Generate report</button>
+              <button type="button" class="btn ghost" id="lpPrint" disabled>Print or save as PDF</button>
+              <button type="button" class="btn ghost" id="lpDl" disabled>Download report (.html)</button>
+            </div>
+          </div>
+
+          <div class="block" id="lpRepBox" style="margin-top:16px" hidden>
+            <h3>Report preview</h3>
+            <div id="lpSheet" class="lp-sheet"></div>
+          </div>
+        </div>
       </div>
     <div class="topic" data-topic="alarms">
         <h3 class="tt">Alarm management</h3>
@@ -338,5 +487,7 @@
 <script src="lopa.js"></script>
 <script src="ex.js"></script>
 <script src="is.js"></script>
+<script src="exloop.js"></script>
+<script src="exloop-ui.js"></script>
 <script>initViews();</script>
 </body></html>

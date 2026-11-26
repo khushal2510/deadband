@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Project tools · Deadband</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0}</style>
+</head><body>
+<header id="topbar"></header>
+<main>
+<div class="wrap" id="toolsRoot">
+
+  <div class="page-head">
+    <div><div class="label crumb">Project tools</div><h1>Work a project <em>end to end</em></h1></div>
+    <p>Eight tools for oil and gas instrumentation and control. Pick one, work the numbers, and print the report.</p>
+  </div>
+
+  <div class="block" style="margin-bottom:18px">
+    <h3>Report details</h3>
+    <div class="row" style="margin-top:12px;flex-wrap:wrap;align-items:end">
+      <label class="f" for="rp_by">Prepared by<input type="text" id="rp_by"></label>
+      <label class="f" for="rp_doc">Document no. and revision<input type="text" id="rp_doc"></label>
+      <label class="f" for="rp_date">Date<input type="date" id="rp_date"></label>
+    </div>
+    <p class="src">Goes onto every report. The values each tool opens with are placeholders, and a sample report is marked as one.</p>
+  </div>
+
+  <div class="views-bar"><div class="tabs" role="tablist" id="viewTabs" aria-label="Project tools"></div></div>
+  <div id="views" class="view-pad">
+    <div class="topic" data-topic="valve" data-label="Control valve" id="tp-valve"></div>
+    <div class="topic" data-topic="thermowell" data-label="Thermowell" id="tp-thermowell" hidden></div>
+    <div class="topic" data-topic="flow" data-label="DP flow" id="tp-flow" hidden></div>
+    <div class="topic" data-topic="sif" data-label="SIF verification" id="tp-sif" hidden></div>
+    <div class="topic" data-topic="fg" data-label="F&amp;G voting" id="tp-fg" hidden></div>
+    <div class="topic" data-topic="cable" data-label="Cable, power, heat" id="tp-cable" hidden></div>
+    <div class="topic" data-topic="fisco" data-label="Fieldbus segment" id="tp-fisco" hidden></div>
+    <div class="topic" data-topic="sour" data-label="Sour service" id="tp-sour" hidden></div>
+  </div>
+</div>
+</main>
+<footer id="foot"></footer>
+<script>window.PAGE="tools"</script>
+<script src="common.js"></script>
+<script src="tools-core.js"></script>
+<script src="tools-ui.js"></script>
+<script>initViews();</script>
+</body></html>

@@ -27,7 +27,7 @@ function makeTabs(list,cb){
 
 /* header and footer */
 (function(){
-  var PAGES=[["index.html","Home","home"],["unwind.html","Unwind","unwind"],["galaxy.html","Galaxy","galaxy"],["field.html","Field guide","field"],["safety.html","Safety","safety"],["machinery.html","Machinery","machinery"],["desk.html","Desk","desk"]];
+  var PAGES=[["index.html","Home","home"],["unwind.html","Unwind","unwind"],["galaxy.html","Galaxy","galaxy"],["field.html","Field guide","field"],["safety.html","Safety","safety"],["machinery.html","Machinery","machinery"],["tools.html","Tools","tools"],["desk.html","Desk","desk"]];
   var cur=window.PAGE||"home";
   var links=PAGES.map(function(p){return '<a href="'+p[0]+'"'+(p[2]===cur?' aria-current="page"':'')+'>'+p[1]+'</a>'}).join("");
   var hd=$("#topbar");
@@ -50,10 +50,12 @@ function makeTabs(list,cb){
   }
   var ft=$("#foot");
   if(ft){
-    ft.innerHTML='<div class="wrap grid"><div><p class="def">Deadband <i>(n.)</i> the range through which an input can change without the output responding.</p>'+
-      '<p class="fine">Deadband is a reference and relaxation space for instrumentation and control engineers. Values are typical or illustrative, with sources named where it matters. Always follow the project specification, the editions of the standards your client names, vendor documentation and your company procedures.</p>'+
+    ft.innerHTML='<div class="wrap"><div class="foot-top"><div><p class="def">Deadband <i>(n.)</i> the range through which an input can change without the output responding.</p>'+
+      '<p class="fine">Deadband is a reference and relaxation space for instrumentation and control engineers. Values are typical or illustrative, with sources named where it matters. Always follow the project specification, the editions of the standards your client names, vendor documentation and your company procedures.</p></div>'+
       '<div class="foot-links">'+PAGES.map(function(p){return '<a href="'+p[0]+'">'+p[1]+'</a>'}).join("")+'</div></div>'+
-      '<div class="love">Built with <span class="heart" aria-label="love"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 5 6 5c2 0 3.4 1.1 4 2.4.6-1.3 2-2.4 4-2.4 3.4 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg></span> love by Khushal</div></div>';
+      '<div class="foot-bottom"><div class="love"><span>Built with</span><span class="heart" role="img" aria-label="love"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 5 6 5c2 0 3.4 1.1 4 2.4.6-1.3 2-2.4 4-2.4 3.4 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg></span><span>love by Khushal</span></div>'+
+      '<button type="button" class="totop" id="toTop">Back to top ↑</button></div></div>';
+    var tt=document.getElementById("toTop");if(tt)tt.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
     ft.className="foot";
   }
 })();

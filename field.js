@@ -225,3 +225,30 @@
   window.addEventListener("resize",function(){size();draw()});
   size();draw();go();
 })();
+
+/* Loop doctor + calibration check */
+(function(){
+  var S={
+   "Reads stuck at 0 mA or below 3.6 mA":["Open circuit: broken wire, loose terminal or blown fuse","Loop power supply off or failed","Transmitter in fail-low diagnostic (check the HART status)","Polarity reversed or barrier or isolator fault"],
+   "Reads stuck high (above 20.5 mA)":["Transmitter in fail-high diagnostic or sensor failure","Impulse line blocked or process over range","Short or ground fault pulling the signal high","Wrong range set against the DCS scaling"],
+   "Reading is noisy":["Poor shield termination or a shield earthed at both ends","Signal cable routed next to power cables","Process noise: turbulence, two-phase flow, vibrating impulse line","Damping set too low; loose or wet terminals"],
+   "Reading drifts slowly":["Ambient temperature effect on the transmitter or reference junction","Impulse line partly blocked, or liquid in a wet leg of dry gas","Sensor ageing or contamination","Zero shifted after installation position or overpressure"],
+   "Disagrees with local gauge":["Gauge and transmitter at different elevations, so there is a head correction","Range or units mismatch in the DCS","Calibration out of tolerance","Gauge itself damaged or not read at the same time"],
+   "Control valve does not move":["No air supply or low supply pressure","Positioner fault or wrong action (air to open vs air to close)","I/P or signal not reaching the positioner","Stem stuck or packing too tight"],
+   "Valve hunts or cycles":["Stiction or backlash in the valve: look for a stepped pattern","Controller tuned too tightly for the process dead time","Oversized valve working near closed","Interaction with another loop"],
+   "Reads wrong for the level or flow":["DP: wrong density, wrong zero elevation or wrong dry/wet leg assumption","Orifice plate installed backwards or damaged","Impulse line leaking or blocked","Square root extraction applied twice, or not at all"],
+   "Temperature reads wrong":["RTD: lead wire resistance not compensated in a 2-wire connection","Thermocouple: wrong type, wrong extension cable or reversed polarity","Thermowell too short or poorly immersed","Open sensor burning out to a high or low reading"]
+  };
+  var sel=document.getElementById("ldSym"),out=document.getElementById("ldOut");if(!sel)return;
+  sel.innerHTML=Object.keys(S).map(function(k){return "<option>"+esc(k)+"</option>"}).join("");
+  function show(){out.innerHTML="<ol class=\"ld-list\">"+S[sel.value].map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>"}
+  sel.addEventListener("change",show);show();
+  var rows=document.getElementById("clRows"),res=document.getElementById("clOut"),tol=document.getElementById("clTol"),pts=[0,25,50,75,100];
+  rows.innerHTML=pts.map(function(p,i){var e=(4+16*p/100).toFixed(2);return "<div class=\"row\"><label class=\"f\" for=\"cl"+i+"\">At "+p+"% (expect "+e+" mA)<input type=\"number\" id=\"cl"+i+"\" value=\""+e+"\" step=\"any\"></label></div>"}).join("");
+  function calc(){
+    var h="<table class=\"cal-t\"><tr><th>Point</th><th>Error % span</th><th></th></tr>",ok=true;
+    pts.forEach(function(p,i){var v=parseFloat(document.getElementById("cl"+i).value);var err=((v-(4+16*p/100))/16*100);var pass=Math.abs(err)<=parseFloat(tol.value||0);if(!pass)ok=false;h+="<tr><td>"+p+"%</td><td>"+(isFinite(err)?err.toFixed(2):"-")+"</td><td>"+(pass?"within":"<b>out</b>")+"</td></tr>"});
+    res.innerHTML=h+"</table><p class=\"note\"><b>"+(ok?"All points within tolerance.":"At least one point is outside tolerance. Adjust and re-check.")+"</b></p>";
+  }
+  rows.addEventListener("input",calc);tol.addEventListener("input",calc);calc();
+})();

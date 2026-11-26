@@ -229,7 +229,23 @@
         </tbody></table></div>
       </div>
     </div>
-  </div>
+  
+    <div class="topic" data-topic="doctor" data-label="Loop doctor" hidden>
+      <h3 class="tt">Loop doctor</h3>
+      <p class="intro">Pick what the loop is doing wrong. You get the usual suspects in a sensible order to check, the way most commissioning and maintenance teams work through it. General practice only; always follow your site procedures and permits.</p>
+      <div class="calc-grid">
+        <div class="block"><h3>Symptom</h3>
+          <div class="stackg" style="margin-top:12px"><label class="f" for="ldSym">What do you see?<select id="ldSym"></select></label><div id="ldOut" class="note"></div></div></div>
+        <div class="block"><h3>Calibration check</h3>
+          <p class="muted" style="font-size:.9rem;margin:4px 0 14px">Enter the output you read at each input point (as-found). Error is shown as percent of span.</p>
+          <div class="stackg">
+            <div class="row"><label class="f" for="clTol">Tolerance (± % span)<input type="number" id="clTol" value="0.25" step="any"></label></div>
+            <div id="clRows"></div><div id="clOut"></div>
+            <p class="note">Expected output is a straight line from 4 mA at 0% to 20 mA at 100%. Square-root or characterised outputs need different expected values.</p>
+          </div></div>
+      </div>
+    </div>
+</div>
 </div>
 </main>
 <footer id="foot"></footer>
