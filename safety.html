@@ -85,8 +85,19 @@
               <h3>Result</h3>
               <div class="out" id="silOut" style="margin-top:10px" aria-live="polite"></div>
               <div style="margin-top:16px" class="stackg" id="silShare"></div>
-              <p class="note" style="margin-top:14px">Screening only. Repair time, diagnostics, proof test coverage, partial stroke testing and architectural constraints (SFF, HFT) are not included. Verify with the vendor safety manual and a full calculation.</p>
+              <p class="note" style="margin-top:14px">Screening PFDavg only, not a SIL verification. Repair time, diagnostics, proof test coverage, systematic capability and architectural constraints (SFF, HFT) are not included. Use the SIL calculation and verification section below.</p>
             </div>
+          </div>
+          <div class="block" id="silVerify" style="margin-top:16px"></div>
+          <div class="block">
+            <h3>Standards applied in the calculation and verification above</h3>
+            <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Standard</th><th>Used for</th></tr></thead><tbody>
+              <tr><td class="tagc">IEC 61511-1:2016 + A1:2017</td><td>Target from the SRS (clauses 9, 10), hardware fault tolerance (11.4, Table 6), device selection and prior use (11.5), quantification of random failures (11.9)</td></tr>
+              <tr><td class="tagc">IEC 61508-2:2010</td><td>Route 1H architectural constraints (SFF, HFT, Type A and B)</td></tr>
+              <tr><td class="tagc">IEC 61508-6:2010</td><td>Annex B PFDavg and PFH equations, including imperfect proof test; Annex D common cause (β)</td></tr>
+              <tr><td class="tagc">IEC 61508-1:2010</td><td>SIL target failure measure bands</td></tr>
+            </tbody></table></div>
+            <p class="src">Not covered: spurious trip rate, partial stroke testing, Route 2H, SIL 4, application software, functional safety assessment and SIS validation. Informative annexes and simplified equations support, and do not replace, a competent person's review against the project's licensed copy of each standard. <a href="SIL-verification-workbook.xlsx" download>Download the same calculation as an Excel workbook</a> with live formulas.</p>
           </div>
         </div>
         <div data-sp="tables" hidden>
@@ -484,6 +495,7 @@
 
 <script src="risk.js"></script>
 <script src="sil.js"></script>
+<script src="sil-verify.js"></script>
 <script src="lopa.js"></script>
 <script src="ex.js"></script>
 <script src="is.js"></script>
